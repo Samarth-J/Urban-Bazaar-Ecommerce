@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+  <div th:fragment="navbar">
+    <nav class="ub-navbar">
+      <div class="ub-logo">
+        <a href="/">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Urban</span>Bazaar
+        </a>
+      </div>
+
+      <!-- Search Bar -->
+      <form class="ub-search" action="/customer/products" method="get">
+        <input type="text" name="search" placeholder="Search UrbanBazaar..." required />
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+
+      <div class="ub-nav-links">
+      
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="ub-btn" style="padding: 5px 10px; background: transparent; border: 1px solid var(--ub-border); color: var(--ub-white); border-radius: 20px; font-size: 16px;">
+          <i class="fas fa-moon"></i>
+        </button>
+        
+        <!-- Guest Links -->
+        <th:block th:if="${session.customer == null and session.merchant == null and session.admin == null}">
+          <a href="/login" class="ub-nav-item">
+            <span class="small">Hello, sign in</span>
+            <span class="bold">Account & Lists</span>
+          </a>
+          <a href="/customer/register" class="ub-nav-item">
+            <span class="small">New Customer?</span>
+            <span class="bold">Register</span>
+          </a>
+          <a href="/merchant/register" class="ub-nav-item">
+            <span class="small">Sell on UrbanBazaar</span>
+            <span class="bold">Merchant</span>
+          </a>
+        </th:block>
+
+        <!-- Customer Links -->
+        <th:block th:if="${session.customer != null}">
+          <a href="/customer/home" class="ub-nav-item">
+            <span class="small">Hello, <span th:text="${session.customer.name}">Customer</span></span>
+            <span class="bold">Dashboard</span>
+          </a>
+          <a href="/customer/view-products" class="ub-nav-item">
+            <span class="small">Shop</span>
+            <span class="bold">All Products</span>
+          </a>
+          <a href="/customer/order-history" class="ub-nav-item">
+            <span class="small">Returns</span>
+            <span class="bold">& Orders</span>
+          </a>
+          <a href="/customer/cart" class="ub-nav-item" style="flex-direction:row; gap:5px; align-items:center; font-size:18px;">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="bold" style="font-size:14px;">Cart</span>
+          </a>
+          <a href="/logout" class="ub-nav-item" style="margin-left: 10px;">
+            <span class="small">Sign Out</span>
+            <span class="bold"><i class="fas fa-sign-out-alt"></i></span>
+          </a>
+        </th:block>
+
+        <!-- Merchant Links -->
+        <th:block th:if="${session.merchant != null}">
+          <a href="/merchant/home" class="ub-nav-item">
+            <span class="small">Hello, <span th:text="${session.merchant.name}">Merchant</span></span>
+            <span class="bold">Dashboard</span>
+          </a>
+          <a href="/merchant/add-product" class="ub-nav-item">
+            <span class="small">Inventory</span>
+            <span class="bold">Add Product</span>
+          </a>
+          <a href="/merchant/manage-products" class="ub-nav-item">
+            <span class="small">Catalog</span>
+            <span class="bold">Manage Products</span>
+          </a>
+          <a href="/logout" class="ub-nav-item" style="margin-left: 10px;">
+            <span class="small">Sign Out</span>
+            <span class="bold"><i class="fas fa-sign-out-alt"></i></span>
+          </a>
+        </th:block>
+
+        <!-- Admin Links -->
+        <th:block th:if="${session.admin != null}">
+          <a href="/admin/home" class="ub-nav-item">
+            <span class="small">Hello, Admin</span>
+            <span class="bold">Dashboard</span>
+          </a>
+          <a href="/admin/approve-products" class="ub-nav-item">
+            <span class="small">Pending</span>
+            <span class="bold">Approve Products</span>
+          </a>
+          <a href="/admin/manage-orders" class="ub-nav-item">
+            <span class="small">Global</span>
+            <span class="bold">Manage Orders</span>
+          </a>
+          <a href="/logout" class="ub-nav-item" style="margin-left: 10px;">
+            <span class="small">Sign Out</span>
+            <span class="bold"><i class="fas fa-sign-out-alt"></i></span>
+          </a>
+        </th:block>
+
+      </div>
+    </nav>
+    
+    <script>
+      // Theme Toggle Logic
+      document.addEventListener('DOMContentLoaded', () => {
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+        
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('ub-theme') || 'light';
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          icon.className = 'fas fa-sun';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme');
+          if (currentTheme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('ub-theme', 'light');
+            icon.className = 'fas fa-moon';
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('ub-theme', 'dark');
+            icon.className = 'fas fa-sun';
+          }
+        });
+      });
+    </script>
+  </div>
+</body>
+</html>
